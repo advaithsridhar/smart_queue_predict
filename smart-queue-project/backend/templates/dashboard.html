@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Queue Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <h2>QueueAI</h2>
+        <p class="sidebar-subtitle">Smart Queue Control</p>
+
+        <ul>
+            <li class="active">Dashboard</li>
+            <li>Crowd Monitor</li>
+            <li>Predictions</li>
+            <li>Settings</li>
+        </ul>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>Smart Queue Monitoring Dashboard</h1>
+                <p>Track crowd levels and estimate customer wait time in real time.</p>
+            </div>
+            <span class="status-pill" id="liveStatus">Live</span>
+        </header>
+
+        <section class="cards">
+            <article class="card">
+                <h3>Crowd Level</h3>
+                <p id="crowd">--</p>
+            </article>
+
+            <article class="card">
+                <h3>Waiting Time</h3>
+                <p id="wait">--</p>
+            </article>
+
+            <article class="card">
+                <h3>Status</h3>
+                <p id="status">--</p>
+            </article>
+
+            <article class="card">
+                <h3>Predictions</h3>
+                <p id="total">--</p>
+            </article>
+        </section>
+
+        <!--<section class="panel input-panel">
+            <div>
+                <h2>Predict Queue Wait</h2>
+                <p>Enter current crowd size to get a new prediction.</p>
+            </div>
+            <div class="input-controls">
+                <input type="number" id="crowdInput" min="0" placeholder="Enter crowd size">
+                <button id="predictButton" onclick="predict()">Predict</button>
+            </div>
+            <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </section>-->
+
+        <section class="panel chart-box">
+            <div class="panel-header">
+                <h2>Crowd History</h2>
+                <span class="chart-tag">Last updates</span>
+            </div>
+            <canvas id="chart"></canvas>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
